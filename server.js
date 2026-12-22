@@ -1,24 +1,26 @@
+
+
 import express from "express";
 import HttpError from "./middleware/HttpError.js";
 import connectDB from "./config/connectDB.js";
-import  StudentRoutes from "./routes/student.routes.js";
-
+import StudentRoutes from "./routes/student.routes.js";
 
 const app = express();
 
 app.use(express.json());
 
-app.use("/student",studentRoutes);
+app.use("/student", StudentRoutes);
 
 app.get("/", (req, res) => {
   res.json("hello");
 });
 
-
+// 404 Error Middleware
 app.use((req, res, next) => {
-  next(new HttpError("requested rout is not found", 404));
+  next(new HttpError("Requested route is not found", 404));
 });
 
+// Error Handling Middleware
 app.use((error, req, res, next) => {
   if (res.headersSent) {
     return next(error);

@@ -1,9 +1,10 @@
+
+
 class HttpError extends Error {
-  constructor(statuscode, message) {
+  constructor(message, statuscode) {
     super(message);
     this.statuscode = statuscode;
   }
 }
 
 export default HttpError;
-
